@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import api from '../services/api';
 import VitalsBmiCalculator from './VitalsBmiCalculator';
 
 export default function ClinicalEncounterModal({ patientId, patientName, patientCode, onSaved, onClose }) {
@@ -104,7 +104,7 @@ export default function ClinicalEncounterModal({ patientId, patientName, patient
         medications
       };
 
-      await axios.post('/api/api/clinical/encounter', payload);
+      await api.post('/api/api/clinical/encounter', payload);
       alert('Clinical encounter finalized and saved! Official case sheet is ready for PDF export.');
       if (onSaved) onSaved();
       if (onClose) onClose();

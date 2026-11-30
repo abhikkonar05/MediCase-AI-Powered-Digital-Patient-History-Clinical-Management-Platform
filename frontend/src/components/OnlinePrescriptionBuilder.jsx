@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../services/api';
 
 export default function OnlinePrescriptionBuilder({ selectedPatientId, onPrescriptionCreated }) {
   const [patients, setPatients] = useState([]);
@@ -40,7 +40,7 @@ export default function OnlinePrescriptionBuilder({ selectedPatientId, onPrescri
 
   const loadPatients = async () => {
     try {
-      const res = await axios.get('/api/api/doctor/all-patients');
+      const res = await api.get('/api/api/doctor/all-patients');
       setPatients(res.data || []);
       if (!patientId && res.data?.length > 0) {
         setPatientId(res.data[0].id);
@@ -90,7 +90,7 @@ export default function OnlinePrescriptionBuilder({ selectedPatientId, onPrescri
         medicines
       };
 
-      const res = await axios.post('/api/api/doctor/create-online-prescription', payload);
+      const res = await api.post('/api/api/doctor/create-online-prescription', payload);
       setResult(res.data);
       if (onPrescriptionCreated) onPrescriptionCreated(res.data);
     } catch (err) {

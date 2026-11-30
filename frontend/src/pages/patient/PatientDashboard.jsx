@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import PatientTimeline from '../../components/PatientTimeline';
+import api, { getApiUrl } from '../../services/api';
 
 export default function PatientDashboard() {
   const { user } = useAuth();
@@ -17,8 +18,8 @@ export default function PatientDashboard() {
   });
 
   useEffect(() => {
-    fetch('/api/api/overview', { credentials: 'include' })
-      .then(r => r.json()).then(setStats).catch(() => {});
+    api.get('/api/api/overview')
+      .then(r => setStats(r.data)).catch(() => {});
 
     setAppointments([
       { id: 1, doctor: 'Dr. Ananya Iyer', dept: 'General Medicine', date: '2026-11-30', time: '10:30 AM', token: 'T-004', status: 'Confirmed', room: 'OPD-102' },
@@ -62,7 +63,7 @@ export default function PatientDashboard() {
               </Link>
               <button 
                 className="btn btn-dark bg-opacity-25 border-light text-white fw-semibold px-3 py-2 rounded-3"
-                onClick={() => window.open('/api/api/patient/1/casesheet/pdf', '_blank')}
+                onClick={() => window.open(getApiUrl('/api/patient/1/casesheet/pdf'), '_blank')}
               >
                 <i className="bi bi-file-earmark-pdf-fill me-2"></i>Download Case PDF
               </button>
@@ -210,7 +211,7 @@ export default function PatientDashboard() {
               { label: 'Consult with MediCase AI', subtitle: 'Check medicine dosage & symptoms', icon: 'bi-robot', link: '/patient/ai', color: 'primary' },
               { label: 'Join Virtual Video Chamber', subtitle: 'Live tele-consultation with doctor', icon: 'bi-camera-video-fill', link: '/patient/consult', color: 'success' },
               { label: 'Active Prescriptions & Dosages', subtitle: 'View ongoing medications and instructions', icon: 'bi-capsule', link: '/patient/prescriptions', color: 'info' },
-              { label: 'Download Case Encounter PDF', subtitle: 'Signed official medical case record', icon: 'bi-file-earmark-pdf-fill', action: () => window.open('/api/api/patient/1/casesheet/pdf', '_blank'), color: 'danger' },
+              { label: 'Download Case Encounter PDF', subtitle: 'Signed official medical case record', icon: 'bi-file-earmark-pdf-fill', action: () => window.open(getApiUrl('/api/patient/1/casesheet/pdf'), '_blank'), color: 'danger' },
             ].map(a => (
               <div 
                 key={a.label} 

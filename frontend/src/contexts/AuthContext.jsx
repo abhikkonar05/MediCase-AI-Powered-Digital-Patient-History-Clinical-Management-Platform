@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import api from '../services/api';
 
 const AuthContext = createContext(null);
 
@@ -15,39 +16,32 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = async (email, password) => {
-    const res = await fetch('/api/auth/login', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      credentials: 'include',
-      body: JSON.stringify({ email, password }),
-    });
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({ message: 'Login failed' }));
-      throw new Error(err.message || 'Invalid credentials');
+    try {
+      const res = await api.post('/api/auth/login', { email, password });
+      const data = res.data;
+      localStorage.setItem('medicase_user', JSON.stringify(data));
+      setUser(data);
+      return data;
+    } catch (err) {
+      const message = err.response?.data?.message || err.message || 'Invalid credentials';
+      throw new Error(message);
     }
-    const data = await res.json();
-    localStorage.setItem('medicase_user', JSON.stringify(data));
-    setUser(data);
-    return data;
   };
 
   const logout = () => {
     localStorage.removeItem('medicase_user');
     setUser(null);
-    fetch('/api/auth/logout', { method: 'POST', credentials: 'include' }).catch(() => {});
+    api.post('/api/auth/logout').catch(() => {});
   };
 
   const register = async (payload) => {
-    const res = await fetch('/api/auth/register', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({ message: 'Registration failed' }));
-      throw new Error(err.message || 'Registration failed');
+    try {
+      const res = await api.post('/api/auth/register', payload);
+      return res.data;
+    } catch (err) {
+      const message = err.response?.data?.message || err.message || 'Registration failed';
+      throw new Error(message);
     }
-    return res.json();
   };
 
   return (

@@ -1,4 +1,5 @@
 import React from 'react';
+import { getApiUrl } from '../../services/api';
 
 export default function MyPrescriptions() {
   const prescriptions = [
@@ -46,7 +47,7 @@ export default function MyPrescriptions() {
                 <i className="bi bi-person me-1"></i>{rx.doctor} · {rx.dept} · <i className="bi bi-calendar3 me-1"></i>{rx.date}
               </div>
             </div>
-            <button className="btn btn-outline-danger btn-sm fw-semibold" onClick={() => window.open('/api/api/patient/1/casesheet/pdf', '_blank')}>
+            <button className="btn btn-outline-danger btn-sm fw-semibold" onClick={() => window.open(getApiUrl('/api/patient/1/casesheet/pdf'), '_blank')}>
               <i className="bi bi-file-earmark-pdf me-1"></i>Download Official PDF Case Sheet
             </button>
           </div>

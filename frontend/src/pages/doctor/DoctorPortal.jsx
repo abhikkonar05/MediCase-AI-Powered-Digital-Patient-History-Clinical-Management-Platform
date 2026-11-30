@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
-import axios from 'axios';
+import api, { getApiUrl } from '../../services/api';
 import VitalsBmiCalculator from '../../components/VitalsBmiCalculator';
 import PatientTimeline from '../../components/PatientTimeline';
 import ClinicalEncounterModal from '../../components/ClinicalEncounterModal';
@@ -35,7 +35,7 @@ export default function DoctorPortal() {
 
   const fetchQueue = async () => {
     try {
-      const res = await axios.get('/api/api/doctor/queue');
+      const res = await api.get('/api/api/doctor/queue');
       setQueue(res.data);
     } catch (e) {
       console.error(e);
@@ -44,7 +44,7 @@ export default function DoctorPortal() {
 
   const loadPatientData = async (id) => {
     try {
-      const res = await axios.get(`/api/api/patient/${id}/summary`);
+      const res = await api.get(`/api/api/patient/${id}/summary`);
       setPatientDetails(res.data);
       setSelectedPatient(id);
     } catch (e) {
@@ -71,7 +71,7 @@ export default function DoctorPortal() {
   };
 
   const downloadPdf = (patientId) => {
-    window.open(`/api/api/patient/${patientId || 1}/casesheet/pdf`, '_blank');
+    window.open(getApiUrl(`/api/patient/${patientId || 1}/casesheet/pdf`), '_blank');
   };
 
   const navItems = [

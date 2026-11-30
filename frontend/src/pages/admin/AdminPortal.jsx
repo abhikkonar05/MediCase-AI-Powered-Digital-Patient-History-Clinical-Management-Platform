@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
-import axios from 'axios';
+import api from '../../services/api';
 import AdminAnalyticsCharts from '../../components/AdminAnalyticsCharts';
 
 export default function AdminPortal() {
@@ -24,7 +24,7 @@ export default function AdminPortal() {
   ]);
 
   useEffect(() => {
-    axios.get('/api/api/overview').then(r => setOverview(r.data)).catch(console.error);
+    api.get('/api/api/overview').then(r => setOverview(r.data)).catch(console.error);
   }, []);
 
   const navItems = [

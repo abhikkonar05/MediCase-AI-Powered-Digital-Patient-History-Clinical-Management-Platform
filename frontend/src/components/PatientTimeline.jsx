@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../services/api';
 
 export default function PatientTimeline({ patientId }) {
   const [timeline, setTimeline] = useState([]);
@@ -12,7 +12,7 @@ export default function PatientTimeline({ patientId }) {
   const loadTimeline = async () => {
     setLoading(true);
     try {
-      const res = await axios.get(`/api/api/patient/${patientId || 1}/timeline`);
+      const res = await api.get(`/api/api/patient/${patientId || 1}/timeline`);
       setTimeline(res.data || []);
     } catch (e) {
       console.error(e);

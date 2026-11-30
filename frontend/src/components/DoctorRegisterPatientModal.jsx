@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import api from '../services/api';
 
 export default function DoctorRegisterPatientModal({ onPatientCreated }) {
   const [fullName, setFullName] = useState('');
@@ -49,7 +49,7 @@ export default function DoctorRegisterPatientModal({ onPatientCreated }) {
         isEmergency
       };
 
-      const res = await axios.post('/api/api/doctor/register-patient', payload);
+      const res = await api.post('/api/api/doctor/register-patient', payload);
       setResult(res.data);
       if (onPatientCreated) onPatientCreated(res.data);
 

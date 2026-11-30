@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import api from '../services/api';
 
 export default function VitalsBmiCalculator({ patientId, onVitalsSaved }) {
   const [systolic, setSystolic] = useState('120');
@@ -63,7 +63,7 @@ export default function VitalsBmiCalculator({ patientId, onVitalsSaved }) {
 
   const loadHistory = async () => {
     try {
-      const res = await axios.get(`/api/api/patient/${patientId || 1}/vitals/history`);
+      const res = await api.get(`/api/api/patient/${patientId || 1}/vitals/history`);
       setHistory(res.data || []);
     } catch (e) {
       console.error(e);
@@ -95,7 +95,7 @@ export default function VitalsBmiCalculator({ patientId, onVitalsSaved }) {
         recordedBy: 'Clinical Nurse / Attending Doctor'
       };
 
-      await axios.post('/api/api/vitals', payload);
+      await api.post('/api/api/vitals', payload);
       setMessage('Vital signs & BMI recorded successfully!');
       loadHistory();
       if (onVitalsSaved) onVitalsSaved(payload);

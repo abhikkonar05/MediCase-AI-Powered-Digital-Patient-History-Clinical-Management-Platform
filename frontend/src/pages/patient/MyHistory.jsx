@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import PatientTimeline from '../../components/PatientTimeline';
+import api, { getApiUrl } from '../../services/api';
 
 export default function MyHistory() {
   const [data, setData] = useState(null);
   useEffect(() => {
-    fetch('/api/api/patient/1/summary', { credentials: 'include' })
-      .then(r => r.json()).then(setData).catch(() => {});
+    api.get('/api/api/patient/1/summary')
+      .then(r => setData(r.data)).catch(() => {});
   }, []);
 
   return (
@@ -18,7 +19,7 @@ export default function MyHistory() {
             <div className="text-muted small">Complete medical history, AYUSH assessment & timeline</div>
           </div>
         </div>
-        <button className="btn btn-outline-danger btn-sm fw-bold" onClick={() => window.open('/api/api/patient/1/casesheet/pdf', '_blank')}>
+        <button className="btn btn-outline-danger btn-sm fw-bold" onClick={() => window.open(getApiUrl('/api/patient/1/casesheet/pdf'), '_blank')}>
           <i className="bi bi-file-earmark-pdf-fill me-1"></i>Download Official PDF Case Sheet
         </button>
       </div>
